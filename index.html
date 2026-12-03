@@ -172,6 +172,6 @@ $('#type').onchange=e=>{nodes.querySelectorAll('.node').forEach(n=>n.querySelect
 $('#nonzero').onchange=e=>nodes.querySelectorAll('.node').forEach(n=>n.style.display=e.target.checked&&by[n.dataset.id].count===0?'none':'');
 $('#mini').addEventListener('pointerdown',e=>{e.stopPropagation();const mx=Math.max(...D.tables.map(t=>pos[t.name].x+W)),my=Math.max(...D.tables.map(t=>pos[t.name].y+pos[t.name].h)),s=Math.min(150/mx,90/my),r=stage.getBoundingClientRect();tx=r.width/2-(e.offsetX-8)/s*scale;ty=r.height/2-(e.offsetY-8)/s*scale;apply()});
 $('#inspect').innerHTML=`<h2>Inspección de esquema</h2><div class="box"><b>${nf(D.tables.length)} tablas · ${nf(D.tables.reduce((a,t)=>a+t.count,0))} registros</b><div class="sub">Contadores calculados con los INSERT del respaldo ${D.backupDate}. Bordes: naranja = pivote, morado punteado = control de práctica.</div></div><h2>Relaciones</h2>${links.map(l=>`<div class="box"><b>${esc(l.s)} → ${esc(l.t)}</b><div class="sub">${esc(l.fk.name)} · ${esc(l.fk.columns.join(', '))}</div></div>`).join('')}`;
-window.__fitEER=fit;build()})();
+window.__fitEER=fit;build()})(); 
 const tabs=[...document.querySelectorAll('.tab')];tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>{const y=x===t;x.classList.toggle('active',y);document.getElementById(x.dataset.view).hidden=!y});if(t.dataset.view==='eer')requestAnimationFrame(window.__fitEER)});
 </script></body></html>
